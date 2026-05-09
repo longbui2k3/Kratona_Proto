@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package auth;
+
+import "google/protobuf/empty.proto";
+
+service AuthService {
+  rpc SignUp(SignUpRequest) returns (Response);
+  rpc LogIn(LogInRequest) returns (Response);
+  rpc LogInWithGoogle(LogInWithGoogleRequest) returns (Response);
+  rpc LogOut(LogOutRequest) returns (Response);
+  rpc Verify(VerifyRequest) returns (Response);
+}
+
+message Response {
+  bool success = 1;
+  string message = 2;
+  any responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message SignUpRequest {
+  string username = 1;
+  string email = 2;
+  string password = 3;
+  string passwordConfirm = 4;
+}
+
+message LogInRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message LogInWithGoogleRequest {
+  string code = 1;
+}
+
+message LogOutRequest {
+  string keyTokenId = 1;
+}
+
+message VerifyRequest {
+  string clientId = 1;
+  string token = 2;
+}
