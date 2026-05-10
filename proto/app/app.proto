@@ -36,6 +36,11 @@ enum AppStatus {
   TRASH = 2;
 }
 
+enum AppAccess {
+  ANYONE = 0;
+  INVITED = 1;
+}
+
 message GetAppsQuery {
   optional int32 page = 1;
   optional int32 limit = 2;
@@ -70,7 +75,7 @@ message Link {
 message UpdateAppBody {
   optional string name = 1;
   optional string description = 2;
-  optional string access = 3;
+  optional AppAccess access = 3;
   optional AppStatus status = 4;
   repeated AppTab tabs = 5;
   repeated string tagIds = 6;
