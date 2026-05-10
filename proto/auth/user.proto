@@ -22,8 +22,8 @@ message GetUsersRequest {
 }
 
 message CheckUserExistsRequest {
-  string email = 1;
-  string username = 2;
+  optional string email = 1;
+  optional string username = 2;
 }
 
 message GetUserProfileRequest {
@@ -36,11 +36,11 @@ message Link {
 }
 
 message UpdateUserBody {
-  string password = 1;
-  string passwordConfirm = 2;
-  bool isRemoveAvatar = 3;
-  Link avatar = 4;
-  string username = 5;
+  optional string password = 1;
+  optional string passwordConfirm = 2;
+  optional bool isRemoveAvatar = 3;
+  optional Link avatar = 4;
+  optional string username = 5;
 }
 
 message UpdateUserProfileRequest {
