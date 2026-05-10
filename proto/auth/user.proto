@@ -14,7 +14,7 @@ service UserService {
 message Response {
   bool success = 1;
   string message = 2;
-  google.protobuf.Struct responseObject = 3;
+  google.protobuf.Value responseObject = 3;
   int32 statusCode = 4;
 }
 
