@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package organization;
+
+import "google/protobuf/struct.proto";
+
+service OrganizationService {
+  rpc UpdateOrganization(UpdateOrganizationRequest) returns (Response);
+  rpc CreateOrganization(CreateOrganizationRequest) returns (Response);
+}
+
+message Response {
+  bool success = 1;
+  string message = 2;
+  google.protobuf.Value responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message UpdateOrganizationBody {
+  string name = 1;
+}
+
+message UpdateOrganizationRequest {
+  string organizationId = 1;
+  UpdateOrganizationBody body = 2;
+}
+
+message CreateOrganizationBody {
+  string organizationId = 1;
+  string name = 2;
+}
+
+message CreateOrganizationRequest {
+  CreateOrganizationBody body = 1;
+}

@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package tags;
+
+import "google/protobuf/struct.proto";
+
+service TagsService {
+  rpc FindAllTags(FindAllTagsRequest) returns (Response);
+  rpc CreateTag(CreateTagRequest) returns (Response);
+  rpc UpdateTag(UpdateTagRequest) returns (Response);
+  rpc DeleteTag(DeleteTagRequest) returns (Response);
+}
+
+message Response {
+  bool success = 1;
+  string message = 2;
+  google.protobuf.Value responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message GetTagsQuery {
+  optional int32 page = 1;
+  optional int32 limit = 2;
+  optional string search = 3;
+}
+
+message FindAllTagsRequest {
+  GetTagsQuery query = 1;
+}
+
+message CreateTagBody {
+  string name = 1;
+  string color = 2;
+}
+
+message CreateTagRequest {
+  CreateTagBody body = 1;
+}
+
+message UpdateTagBody {
+  optional string name = 1;
+  optional string color = 2;
+}
+
+message UpdateTagRequest {
+  string id = 1;
+  UpdateTagBody body = 2;
+}
+
+message DeleteTagRequest {
+  string id = 1;
+}

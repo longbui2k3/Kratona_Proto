@@ -1,0 +1,124 @@
+syntax = "proto3";
+
+package component;
+
+import "google/protobuf/struct.proto";
+
+service ComponentService {
+  rpc FindComponents(FindComponentsRequest) returns (Response);
+  rpc FindPublicComponents(FindComponentsRequest) returns (Response);
+  rpc CreateComponent(CreateComponentRequest) returns (Response);
+  rpc UpdateComponent(UpdateComponentRequest) returns (Response);
+  
+  rpc CreateComponentProps(CreateComponentPropsRequest) returns (Response);
+  rpc UpdateComponentProps(UpdateComponentPropsRequest) returns (Response);
+  rpc DeleteComponentProps(DeleteComponentPropsRequest) returns (Response);
+  rpc FindComponentProps(FindComponentPropsRequest) returns (Response);
+  rpc FindSelectedComponentProps(FindSelectedComponentPropsRequest) returns (Response);
+  rpc FindCommonComponentProps(FindCommonComponentPropsRequest) returns (Response);
+  rpc ToggleComponentProps(ToggleComponentPropsRequest) returns (Response);
+}
+
+message Response {
+  bool success = 1;
+  string message = 2;
+  google.protobuf.Value responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message Link {
+  string key = 1;
+  string link = 2;
+}
+
+message FindComponentsQuery {
+  optional string parentId = 1;
+  optional string search = 2;
+  optional int32 page = 3;
+  optional int32 limit = 4;
+}
+
+message FindComponentsRequest {
+  FindComponentsQuery query = 1;
+}
+
+message CreateComponentBody {
+  string key = 1;
+  string displayName = 2;
+  string type = 3;
+  optional string parentId = 4;
+  optional bool haveChildren = 5;
+  optional Link image = 6;
+}
+
+message CreateComponentRequest {
+  CreateComponentBody body = 1;
+}
+
+message UpdateComponentBody {
+  optional string key = 1;
+  optional string displayName = 2;
+  optional string type = 3;
+  optional string parentId = 4;
+  optional bool haveChildren = 5;
+  optional bool isRemoveImage = 6;
+  google.protobuf.Struct model = 7;
+  optional bool isPublic = 8;
+  optional Link image = 9;
+}
+
+message UpdateComponentRequest {
+  string id = 1;
+  UpdateComponentBody body = 2;
+}
+
+message CreateComponentPropsBody {
+  string componentId = 1;
+  string props = 2;
+  string name = 3;
+}
+
+message CreateComponentPropsRequest {
+  CreateComponentPropsBody body = 1;
+  string userId = 2;
+}
+
+message UpdateComponentPropsBody {
+  optional string componentId = 1;
+  optional string props = 2;
+  optional string name = 3;
+}
+
+message UpdateComponentPropsRequest {
+  string id = 1;
+  UpdateComponentPropsBody body = 2;
+  google.protobuf.Struct user = 3;
+}
+
+message DeleteComponentPropsRequest {
+  repeated string ids = 1;
+  string userId = 2;
+}
+
+message FindComponentPropsQuery {
+  string componentId = 1;
+  optional string search = 2;
+}
+
+message FindComponentPropsRequest {
+  FindComponentPropsQuery query = 1;
+  string userId = 2;
+}
+
+message FindSelectedComponentPropsRequest {
+  string userId = 1;
+}
+
+message FindCommonComponentPropsRequest {
+  string componentId = 1;
+}
+
+message ToggleComponentPropsRequest {
+  string id = 1;
+  string userId = 2;
+}

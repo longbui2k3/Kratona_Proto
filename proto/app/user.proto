@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package user;
+
+import "google/protobuf/struct.proto";
+
+service UserService {
+  rpc UpdateUser(UpdateUserRequest) returns (Response);
+  rpc CreateUser(CreateUserRequest) returns (Response);
+}
+
+message Response {
+  bool success = 1;
+  string message = 2;
+  google.protobuf.Value responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message Link {
+  string key = 1;
+  string link = 2;
+}
+
+message UpdateUserBody {
+  optional string username = 1;
+  optional Link avatar = 2;
+  optional string role = 3;
+}
+
+message UpdateUserRequest {
+  string userId = 1;
+  UpdateUserBody body = 2;
+}
+
+message CreateUserBody {
+  string userId = 1;
+  string username = 2;
+  optional Link avatar = 3;
+  optional string role = 4;
+}
+
+message CreateUserRequest {
+  CreateUserBody body = 1;
+}

@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package app;
+
+import "google/protobuf/struct.proto";
+
+service AppService {
+  rpc GetPublicApps(GetPublicAppsRequest) returns (Response);
+  rpc GetApps(GetAppsRequest) returns (Response);
+  rpc GetApp(GetAppRequest) returns (Response);
+  rpc CreateDefaultApp(CreateDefaultAppRequest) returns (Response);
+  rpc UpdateApp(UpdateAppRequest) returns (Response);
+  rpc DeleteApp(DeleteAppRequest) returns (Response);
+}
+
+message Response {
+  bool success = 1;
+  string message = 2;
+  google.protobuf.Value responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message GetPublicAppsQuery {
+  optional int32 page = 1;
+  optional int32 limit = 2;
+  optional string search = 3;
+}
+
+message GetPublicAppsRequest {
+  GetPublicAppsQuery query = 1;
+}
+
+message GetAppsQuery {
+  optional int32 page = 1;
+  optional int32 limit = 2;
+  optional string search = 3;
+  optional string status = 4;
+}
+
+message GetAppsRequest {
+  GetAppsQuery query = 1;
+  string userId = 2;
+}
+
+message GetAppRequest {
+  string id = 1;
+}
+
+message CreateDefaultAppRequest {
+  string userId = 1;
+}
+
+message AppTab {
+  string key = 1;
+  string title = 2;
+  string value = 3;
+}
+
+message Link {
+  string key = 1;
+  string link = 2;
+}
+
+message UpdateAppBody {
+  optional string name = 1;
+  optional string description = 2;
+  optional string access = 3;
+  optional string status = 4;
+  repeated AppTab tabs = 5;
+  repeated string tagIds = 6;
+  optional bool isRemoveAvatar = 7;
+  repeated string existingSubImageKeys = 8;
+  optional Link avatar = 9;
+  repeated Link subImages = 10;
+  repeated int32 state = 11;
+}
+
+message UpdateAppRequest {
+  string id = 1;
+  UpdateAppBody body = 2;
+}
+
+message DeleteAppRequest {
+  string id = 1;
+  string userId = 2;
+}
