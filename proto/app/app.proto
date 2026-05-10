@@ -30,11 +30,17 @@ message GetPublicAppsRequest {
   GetPublicAppsQuery query = 1;
 }
 
+enum AppStatus {
+  PUBLISHED = 0;
+  DRAFT = 1;
+  TRASH = 2;
+}
+
 message GetAppsQuery {
   optional int32 page = 1;
   optional int32 limit = 2;
   optional string search = 3;
-  optional string status = 4;
+  optional AppStatus status = 4;
 }
 
 message GetAppsRequest {
@@ -65,7 +71,7 @@ message UpdateAppBody {
   optional string name = 1;
   optional string description = 2;
   optional string access = 3;
-  optional string status = 4;
+  optional AppStatus status = 4;
   repeated AppTab tabs = 5;
   repeated string tagIds = 6;
   optional bool isRemoveAvatar = 7;
