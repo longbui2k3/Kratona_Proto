@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package organization;
+
+import "google/protobuf/struct.proto";
+
+service OrganizationService {
+  rpc CreateInvitation(CreateInvitationRequest) returns (Response);
+  rpc CreateOrganization(CreateOrganizationRequest) returns (Response);
+  rpc VerifyInvitation(VerifyInvitationRequest) returns (Response);
+}
+
+message Response {
+  bool success = 1;
+  string message = 2;
+  google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message CreateInvitationBody {
+  repeated string emails = 1;
+  string organizationId = 2;
+}
+
+message CreateInvitationRequest {
+  CreateInvitationBody body = 1;
+  google.protobuf.Struct user = 2;
+}
+
+message CreateOrganizationBody {
+  string name = 1;
+}
+
+message CreateOrganizationRequest {
+  CreateOrganizationBody body = 1;
+  string userId = 2;
+}
+
+message VerifyInvitationBody {
+  string token = 1;
+}
+
+message VerifyInvitationRequest {
+  VerifyInvitationBody body = 1;
+  google.protobuf.Struct user = 2;
+}

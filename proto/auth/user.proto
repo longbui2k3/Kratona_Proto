@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package user;
+
+import "google/protobuf/struct.proto";
+
+service UserService {
+  rpc GetUsers(GetUsersRequest) returns (Response);
+  rpc CheckUserExists(CheckUserExistsRequest) returns (Response);
+  rpc GetUserProfile(GetUserProfileRequest) returns (Response);
+  rpc UpdateUserProfile(UpdateUserProfileRequest) returns (Response);
+}
+
+message Response {
+  bool success = 1;
+  string message = 2;
+  google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message GetUsersRequest {
+}
+
+message CheckUserExistsRequest {
+  string email = 1;
+  string username = 2;
+}
+
+message GetUserProfileRequest {
+  string userId = 1;
+}
+
+message Link {
+  string key = 1;
+  string link = 2;
+}
+
+message UpdateUserBody {
+  string password = 1;
+  string passwordConfirm = 2;
+  bool isRemoveAvatar = 3;
+  Link avatar = 4;
+  string username = 5;
+}
+
+message UpdateUserProfileRequest {
+  string userId = 1;
+  UpdateUserBody body = 2;
+}
