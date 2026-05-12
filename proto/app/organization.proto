@@ -12,15 +12,23 @@ service OrganizationService {
 message UpdateOrganizationResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional Organization responseObject = 3;
   int32 statusCode = 4;
 }
 
 message CreateOrganizationResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional Organization responseObject = 3;
   int32 statusCode = 4;
+}
+
+message Organization {
+  string id = 1;
+  string organizationId = 2;
+  string name = 3;
+  optional string createdAt = 4;
+  optional string updatedAt = 5;
 }
 
 message UpdateOrganizationBody {

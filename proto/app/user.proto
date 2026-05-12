@@ -12,15 +12,25 @@ service UserService {
 message UpdateUserResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional User responseObject = 3;
   int32 statusCode = 4;
 }
 
 message CreateUserResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional User responseObject = 3;
   int32 statusCode = 4;
+}
+
+message User {
+  string id = 1;
+  string userId = 2;
+  string username = 3;
+  optional Link avatar = 4;
+  string role = 5;
+  optional string createdAt = 6;
+  optional string updatedAt = 7;
 }
 
 message Link {

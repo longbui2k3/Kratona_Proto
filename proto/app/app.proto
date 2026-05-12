@@ -16,7 +16,7 @@ service AppService {
 message App {
   string id = 1;
   string name = 2;
-  string description = 3;
+  optional string description = 3;
   string userId = 4;
   string access = 5;
   string status = 6;
@@ -25,8 +25,8 @@ message App {
   optional Link avatar = 9;
   repeated Link subImages = 10;
   repeated int32 state = 11;
-  string createdAt = 12;
-  string updatedAt = 13;
+  optional string createdAt = 12;
+  optional string updatedAt = 13;
 }
 
 message PaginationAppResponse {
@@ -74,7 +74,7 @@ message UpdateAppResponse {
 message DeleteAppResponse {
   bool success = 1;
   string message = 2;
-  optional string responseObject = 3;
+  optional google.protobuf.Struct responseObject = 3;
   int32 statusCode = 4;
 }
 

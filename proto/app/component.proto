@@ -22,78 +22,110 @@ service ComponentService {
 message FindComponentsResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional PaginationComponentResponse responseObject = 3;
   int32 statusCode = 4;
 }
 
 message FindPublicComponentsResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional PaginationComponentResponse responseObject = 3;
   int32 statusCode = 4;
 }
 
 message CreateComponentResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional Component responseObject = 3;
   int32 statusCode = 4;
 }
 
 message UpdateComponentResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional Component responseObject = 3;
   int32 statusCode = 4;
 }
 
 message CreateComponentPropsResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional ComponentProps responseObject = 3;
   int32 statusCode = 4;
 }
 
 message UpdateComponentPropsResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional ComponentProps responseObject = 3;
   int32 statusCode = 4;
 }
 
 message DeleteComponentPropsResponse {
   bool success = 1;
   string message = 2;
-  optional string responseObject = 3;
+  optional google.protobuf.Struct responseObject = 3;
   int32 statusCode = 4;
 }
 
 message FindComponentPropsResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  repeated ComponentProps responseObject = 3;
   int32 statusCode = 4;
 }
 
 message FindSelectedComponentPropsResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional ComponentProps responseObject = 3;
   int32 statusCode = 4;
 }
 
 message FindCommonComponentPropsResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional ComponentProps responseObject = 3;
   int32 statusCode = 4;
 }
 
 message ToggleComponentPropsResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional ComponentProps responseObject = 3;
   int32 statusCode = 4;
+}
+
+message Component {
+  string id = 1;
+  string key = 2;
+  string displayName = 3;
+  string type = 4;
+  optional Link image = 5;
+  optional string parentId = 6;
+  optional bool haveChildren = 7;
+  optional string createdAt = 8;
+  optional string updatedAt = 9;
+  optional google.protobuf.Struct model = 10;
+  optional bool isPublic = 11;
+}
+
+message ComponentProps {
+  string id = 1;
+  string componentId = 2;
+  string userId = 3;
+  string name = 4;
+  string props = 5;
+  optional string createdAt = 6;
+  optional string updatedAt = 7;
+  optional bool isSelected = 8;
+}
+
+message PaginationComponentResponse {
+  repeated Component data = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
 }
 
 message Link {

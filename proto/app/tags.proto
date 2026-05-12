@@ -14,29 +14,45 @@ service TagsService {
 message FindAllTagsResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional PaginationTagResponse responseObject = 3;
   int32 statusCode = 4;
 }
 
 message CreateTagResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional Tag responseObject = 3;
   int32 statusCode = 4;
 }
 
 message UpdateTagResponse {
   bool success = 1;
   string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
+  optional Tag responseObject = 3;
   int32 statusCode = 4;
 }
 
 message DeleteTagResponse {
   bool success = 1;
   string message = 2;
-  optional string responseObject = 3;
+  optional Tag responseObject = 3;
   int32 statusCode = 4;
+}
+
+message Tag {
+  string id = 1;
+  string name = 2;
+  string color = 3;
+  repeated string appIds = 4;
+  optional string createdAt = 5;
+  optional string updatedAt = 6;
+}
+
+message PaginationTagResponse {
+  repeated Tag data = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
 }
 
 message GetTagsQuery {
