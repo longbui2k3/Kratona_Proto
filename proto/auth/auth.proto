@@ -3,7 +3,7 @@ syntax = "proto3";
 package auth;
 
 import "google/protobuf/struct.proto";
-import "auth/user.proto";
+import "user.proto";
 
 service AuthService {
   rpc SignUp(SignUpRequest) returns (SignUpResponse);
