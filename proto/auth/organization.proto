@@ -31,7 +31,7 @@ message OrganizationInvitation {
 message CreateInvitationResponse {
   bool success = 1;
   string message = 2;
-  repeated OrganizationInvitation responseObject = 3;
+  optional repeated OrganizationInvitation responseObject = 3;
   int32 statusCode = 4;
 }
 
