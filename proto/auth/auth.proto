@@ -19,8 +19,8 @@ message Tokens {
 }
 
 message AuthData {
-  user.User user = 1;
-  Tokens tokens = 2;
+  optional user.User user = 1;
+  optional Tokens tokens = 2;
 }
 
 message SignUpResponse {
@@ -52,7 +52,7 @@ message LogOutResponse {
 }
 
 message VerifyData {
-  user.User user = 1;
+  optional user.User user = 1;
   string keyTokenId = 2;
 }
 

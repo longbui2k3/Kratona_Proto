@@ -13,15 +13,11 @@ service UserService {
 
 message User {
   string id = 1;
-  string email = 2;
-  string username = 3;
+  string username = 2;
+  string email = 3;
   optional Link avatar = 4;
   string role = 5;
-  repeated string authProvider = 6;
-  string lastLogin = 7;
-  string createdAt = 8;
-  string updatedAt = 9;
-  optional string googleId = 10;
+  optional string lastLogin = 6;
 }
 
 message GetUsersResponse {
