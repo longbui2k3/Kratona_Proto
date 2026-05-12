@@ -5,24 +5,94 @@ package component;
 import "google/protobuf/struct.proto";
 
 service ComponentService {
-  rpc FindComponents(FindComponentsRequest) returns (Response);
-  rpc FindPublicComponents(FindComponentsRequest) returns (Response);
-  rpc CreateComponent(CreateComponentRequest) returns (Response);
-  rpc UpdateComponent(UpdateComponentRequest) returns (Response);
+  rpc FindComponents(FindComponentsRequest) returns (FindComponentsResponse);
+  rpc FindPublicComponents(FindComponentsRequest) returns (FindPublicComponentsResponse);
+  rpc CreateComponent(CreateComponentRequest) returns (CreateComponentResponse);
+  rpc UpdateComponent(UpdateComponentRequest) returns (UpdateComponentResponse);
   
-  rpc CreateComponentProps(CreateComponentPropsRequest) returns (Response);
-  rpc UpdateComponentProps(UpdateComponentPropsRequest) returns (Response);
-  rpc DeleteComponentProps(DeleteComponentPropsRequest) returns (Response);
-  rpc FindComponentProps(FindComponentPropsRequest) returns (Response);
-  rpc FindSelectedComponentProps(FindSelectedComponentPropsRequest) returns (Response);
-  rpc FindCommonComponentProps(FindCommonComponentPropsRequest) returns (Response);
-  rpc ToggleComponentProps(ToggleComponentPropsRequest) returns (Response);
+  rpc CreateComponentProps(CreateComponentPropsRequest) returns (CreateComponentPropsResponse);
+  rpc UpdateComponentProps(UpdateComponentPropsRequest) returns (UpdateComponentPropsResponse);
+  rpc DeleteComponentProps(DeleteComponentPropsRequest) returns (DeleteComponentPropsResponse);
+  rpc FindComponentProps(FindComponentPropsRequest) returns (FindComponentPropsResponse);
+  rpc FindSelectedComponentProps(FindSelectedComponentPropsRequest) returns (FindSelectedComponentPropsResponse);
+  rpc FindCommonComponentProps(FindCommonComponentPropsRequest) returns (FindCommonComponentPropsResponse);
+  rpc ToggleComponentProps(ToggleComponentPropsRequest) returns (ToggleComponentPropsResponse);
 }
 
-message Response {
+message FindComponentsResponse {
   bool success = 1;
   string message = 2;
-  string responseObject = 3;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message FindPublicComponentsResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message CreateComponentResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message UpdateComponentResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message CreateComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message UpdateComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message DeleteComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional string responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message FindComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message FindSelectedComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message FindCommonComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message ToggleComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
   int32 statusCode = 4;
 }
 

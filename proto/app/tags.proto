@@ -5,16 +5,37 @@ package tags;
 import "google/protobuf/struct.proto";
 
 service TagsService {
-  rpc FindAllTags(FindAllTagsRequest) returns (Response);
-  rpc CreateTag(CreateTagRequest) returns (Response);
-  rpc UpdateTag(UpdateTagRequest) returns (Response);
-  rpc DeleteTag(DeleteTagRequest) returns (Response);
+  rpc FindAllTags(FindAllTagsRequest) returns (FindAllTagsResponse);
+  rpc CreateTag(CreateTagRequest) returns (CreateTagResponse);
+  rpc UpdateTag(UpdateTagRequest) returns (UpdateTagResponse);
+  rpc DeleteTag(DeleteTagRequest) returns (DeleteTagResponse);
 }
 
-message Response {
+message FindAllTagsResponse {
   bool success = 1;
   string message = 2;
-  string responseObject = 3;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message CreateTagResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message UpdateTagResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message DeleteTagResponse {
+  bool success = 1;
+  string message = 2;
+  optional string responseObject = 3;
   int32 statusCode = 4;
 }
 

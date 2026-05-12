@@ -3,19 +3,63 @@ syntax = "proto3";
 package auth;
 
 import "google/protobuf/struct.proto";
+import "auth/user.proto";
 
 service AuthService {
-  rpc SignUp(SignUpRequest) returns (Response);
-  rpc LogIn(LogInRequest) returns (Response);
-  rpc LogInWithGoogle(LogInWithGoogleRequest) returns (Response);
-  rpc LogOut(LogOutRequest) returns (Response);
-  rpc Verify(VerifyRequest) returns (Response);
+  rpc SignUp(SignUpRequest) returns (SignUpResponse);
+  rpc LogIn(LogInRequest) returns (LogInResponse);
+  rpc LogInWithGoogle(LogInWithGoogleRequest) returns (LogInWithGoogleResponse);
+  rpc LogOut(LogOutRequest) returns (LogOutResponse);
+  rpc Verify(VerifyRequest) returns (VerifyResponse);
 }
 
-message Response {
+message Tokens {
+  string accessToken = 1;
+  string refreshToken = 2;
+}
+
+message AuthData {
+  user.User user = 1;
+  Tokens tokens = 2;
+}
+
+message SignUpResponse {
   bool success = 1;
   string message = 2;
-  string responseObject = 3;
+  optional user.User responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message LogInResponse {
+  bool success = 1;
+  string message = 2;
+  optional AuthData responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message LogInWithGoogleResponse {
+  bool success = 1;
+  string message = 2;
+  optional AuthData responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message LogOutResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message VerifyData {
+  user.User user = 1;
+  string keyTokenId = 2;
+}
+
+message VerifyResponse {
+  bool success = 1;
+  string message = 2;
+  optional VerifyData responseObject = 3;
   int32 statusCode = 4;
 }
 

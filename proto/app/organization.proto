@@ -5,14 +5,21 @@ package organization;
 import "google/protobuf/struct.proto";
 
 service OrganizationService {
-  rpc UpdateOrganization(UpdateOrganizationRequest) returns (Response);
-  rpc CreateOrganization(CreateOrganizationRequest) returns (Response);
+  rpc UpdateOrganization(UpdateOrganizationRequest) returns (UpdateOrganizationResponse);
+  rpc CreateOrganization(CreateOrganizationRequest) returns (CreateOrganizationResponse);
 }
 
-message Response {
+message UpdateOrganizationResponse {
   bool success = 1;
   string message = 2;
-  string responseObject = 3;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message CreateOrganizationResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
   int32 statusCode = 4;
 }
 

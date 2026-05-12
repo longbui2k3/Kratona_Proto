@@ -5,18 +5,76 @@ package app;
 import "google/protobuf/struct.proto";
 
 service AppService {
-  rpc GetPublicApps(GetPublicAppsRequest) returns (Response);
-  rpc GetApps(GetAppsRequest) returns (Response);
-  rpc GetApp(GetAppRequest) returns (Response);
-  rpc CreateDefaultApp(CreateDefaultAppRequest) returns (Response);
-  rpc UpdateApp(UpdateAppRequest) returns (Response);
-  rpc DeleteApp(DeleteAppRequest) returns (Response);
+  rpc GetPublicApps(GetPublicAppsRequest) returns (GetPublicAppsResponse);
+  rpc GetApps(GetAppsRequest) returns (GetAppsResponse);
+  rpc GetApp(GetAppRequest) returns (GetAppResponse);
+  rpc CreateDefaultApp(CreateDefaultAppRequest) returns (CreateDefaultAppResponse);
+  rpc UpdateApp(UpdateAppRequest) returns (UpdateAppResponse);
+  rpc DeleteApp(DeleteAppRequest) returns (DeleteAppResponse);
 }
 
-message Response {
+message App {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string userId = 4;
+  string access = 5;
+  string status = 6;
+  repeated AppTab tabs = 7;
+  repeated string tagIds = 8;
+  optional Link avatar = 9;
+  repeated Link subImages = 10;
+  repeated int32 state = 11;
+  string createdAt = 12;
+  string updatedAt = 13;
+}
+
+message PaginationAppResponse {
+  repeated App data = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message GetPublicAppsResponse {
   bool success = 1;
   string message = 2;
-  string responseObject = 3;
+  optional PaginationAppResponse responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message GetAppsResponse {
+  bool success = 1;
+  string message = 2;
+  optional PaginationAppResponse responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message GetAppResponse {
+  bool success = 1;
+  string message = 2;
+  optional App responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message CreateDefaultAppResponse {
+  bool success = 1;
+  string message = 2;
+  optional App responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message UpdateAppResponse {
+  bool success = 1;
+  string message = 2;
+  optional App responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message DeleteAppResponse {
+  bool success = 1;
+  string message = 2;
+  optional string responseObject = 3;
   int32 statusCode = 4;
 }
 

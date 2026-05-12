@@ -5,15 +5,47 @@ package organization;
 import "google/protobuf/struct.proto";
 
 service OrganizationService {
-  rpc CreateInvitation(CreateInvitationRequest) returns (Response);
-  rpc CreateOrganization(CreateOrganizationRequest) returns (Response);
-  rpc VerifyInvitation(VerifyInvitationRequest) returns (Response);
+  rpc CreateInvitation(CreateInvitationRequest) returns (CreateInvitationResponse);
+  rpc CreateOrganization(CreateOrganizationRequest) returns (CreateOrganizationResponse);
+  rpc VerifyInvitation(VerifyInvitationRequest) returns (VerifyInvitationResponse);
 }
 
-message Response {
+message Organization {
+  string id = 1;
+  string name = 2;
+  string ownerId = 3;
+  repeated string memberIds = 4;
+  string createdAt = 5;
+  string updatedAt = 6;
+}
+
+message OrganizationInvitation {
+  string id = 1;
+  string organizationId = 2;
+  string senderId = 3;
+  string receiverId = 4;
+  string status = 5;
+  string expiredAt = 6;
+}
+
+message CreateInvitationResponse {
   bool success = 1;
   string message = 2;
-  string responseObject = 3;
+  repeated OrganizationInvitation responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message CreateOrganizationResponse {
+  bool success = 1;
+  string message = 2;
+  optional Organization responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message VerifyInvitationResponse {
+  bool success = 1;
+  string message = 2;
+  optional OrganizationInvitation responseObject = 3;
   int32 statusCode = 4;
 }
 

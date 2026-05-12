@@ -5,16 +5,54 @@ package user;
 import "google/protobuf/struct.proto";
 
 service UserService {
-  rpc GetUsers(GetUsersRequest) returns (Response);
-  rpc CheckUserExists(CheckUserExistsRequest) returns (Response);
-  rpc GetUserProfile(GetUserProfileRequest) returns (Response);
-  rpc UpdateUserProfile(UpdateUserProfileRequest) returns (Response);
+  rpc GetUsers(GetUsersRequest) returns (GetUsersResponse);
+  rpc CheckUserExists(CheckUserExistsRequest) returns (CheckUserExistsResponse);
+  rpc GetUserProfile(GetUserProfileRequest) returns (GetUserProfileResponse);
+  rpc UpdateUserProfile(UpdateUserProfileRequest) returns (UpdateUserProfileResponse);
 }
 
-message Response {
+message User {
+  string id = 1;
+  string email = 2;
+  string username = 3;
+  optional Link avatar = 4;
+  string role = 5;
+  repeated string authProvider = 6;
+  string lastLogin = 7;
+  string createdAt = 8;
+  string updatedAt = 9;
+  optional string googleId = 10;
+}
+
+message GetUsersResponse {
   bool success = 1;
   string message = 2;
-  string responseObject = 3;
+  repeated User responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message CheckUserExistsData {
+  bool exists = 1;
+}
+
+message CheckUserExistsResponse {
+  bool success = 1;
+  string message = 2;
+  optional CheckUserExistsData responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message GetUserProfileResponse {
+  bool success = 1;
+  string message = 2;
+  optional User responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message UpdateUserProfileResponse {
+  bool success = 1;
+  string message = 2;
+  optional User responseObject = 3;
   int32 statusCode = 4;
 }
 
