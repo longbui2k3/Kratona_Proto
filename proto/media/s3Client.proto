@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package media;
+package s3Client;
 
 import "google/protobuf/struct.proto";
 
