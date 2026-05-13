@@ -13,6 +13,9 @@ service AuthService {
   rpc Verify(VerifyRequest) returns (VerifyResponse);
 }
 
+/* 
+ * Common messages
+ */
 message Tokens {
   string accessToken = 1;
   string refreshToken = 2;
@@ -23,11 +26,29 @@ message AuthData {
   optional Tokens tokens = 2;
 }
 
+/* 
+ * 1.SignUp messages
+ */
+message SignUpRequest {
+  string username = 1;
+  string email = 2;
+  string password = 3;
+  string passwordConfirm = 4;
+}
+
 message SignUpResponse {
   bool success = 1;
   string message = 2;
   optional user.User responseObject = 3;
   int32 statusCode = 4;
+}
+
+/* 
+ * 2.LogIn messages
+ */
+message LogInRequest {
+  string username = 1;
+  string password = 2;
 }
 
 message LogInResponse {
@@ -37,6 +58,13 @@ message LogInResponse {
   int32 statusCode = 4;
 }
 
+/* 
+ * 3.LogInWithGoogle messages
+ */
+message LogInWithGoogleRequest {
+  string code = 1;
+}
+
 message LogInWithGoogleResponse {
   bool success = 1;
   string message = 2;
@@ -44,11 +72,26 @@ message LogInWithGoogleResponse {
   int32 statusCode = 4;
 }
 
+/* 
+ * 4.LogOut messages
+ */
+message LogOutRequest {
+  string keyTokenId = 1;
+}
+
 message LogOutResponse {
   bool success = 1;
   string message = 2;
   optional google.protobuf.Struct responseObject = 3;
   int32 statusCode = 4;
+}
+
+/* 
+ * 5.Verify messages
+ */
+message VerifyRequest {
+  string clientId = 1;
+  string token = 2;
 }
 
 message VerifyData {
@@ -61,29 +104,4 @@ message VerifyResponse {
   string message = 2;
   optional VerifyData responseObject = 3;
   int32 statusCode = 4;
-}
-
-message SignUpRequest {
-  string username = 1;
-  string email = 2;
-  string password = 3;
-  string passwordConfirm = 4;
-}
-
-message LogInRequest {
-  string username = 1;
-  string password = 2;
-}
-
-message LogInWithGoogleRequest {
-  string code = 1;
-}
-
-message LogOutRequest {
-  string keyTokenId = 1;
-}
-
-message VerifyRequest {
-  string clientId = 1;
-  string token = 2;
 }

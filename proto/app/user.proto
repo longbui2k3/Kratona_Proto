@@ -9,20 +9,9 @@ service UserService {
   rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
 }
 
-message UpdateUserResponse {
-  bool success = 1;
-  string message = 2;
-  optional User responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message CreateUserResponse {
-  bool success = 1;
-  string message = 2;
-  optional User responseObject = 3;
-  int32 statusCode = 4;
-}
-
+/* 
+ * Common messages
+ */
 message User {
   string id = 1;
   string userId = 2;
@@ -38,6 +27,9 @@ message Link {
   string link = 2;
 }
 
+/* 
+ * 1.Update user messages
+ */
 message UpdateUserBody {
   optional string username = 1;
   optional Link avatar = 2;
@@ -49,6 +41,16 @@ message UpdateUserRequest {
   UpdateUserBody body = 2;
 }
 
+message UpdateUserResponse {
+  bool success = 1;
+  string message = 2;
+  optional User responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 2.Create user messages
+ */
 message CreateUserBody {
   string userId = 1;
   string username = 2;
@@ -58,4 +60,11 @@ message CreateUserBody {
 
 message CreateUserRequest {
   CreateUserBody body = 1;
+}
+
+message CreateUserResponse {
+  bool success = 1;
+  string message = 2;
+  optional User responseObject = 3;
+  int32 statusCode = 4;
 }

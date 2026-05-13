@@ -8,6 +8,9 @@ service S3ClientService {
   rpc DeleteFiles (DeleteFilesRequest) returns (DeleteFilesResponse);
 }
 
+/* 
+ * 1.Delete files messages
+ */
 message DeleteFilesRequest {
   repeated string keys = 1;
 }
@@ -18,3 +21,4 @@ message DeleteFilesResponse {
   optional google.protobuf.Struct responseObject = 3;
   int32 statusCode = 4;
 }
+

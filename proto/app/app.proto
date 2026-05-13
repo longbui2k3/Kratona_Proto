@@ -15,6 +15,9 @@ service AppService {
   rpc DeleteApp(DeleteAppRequest) returns (DeleteAppResponse);
 }
 
+/* 
+ * Common messages
+ */
 message App {
   string id = 1;
   string name = 2;
@@ -32,6 +35,17 @@ message App {
   optional organization.Organization organization = 15;
 }
 
+message AppTab {
+  string key = 1;
+  string title = 2;
+  string value = 3;
+}
+
+message Link {
+  string key = 1;
+  string link = 2;
+}
+
 message PaginationAppResponse {
   repeated App data = 1;
   int32 total = 2;
@@ -39,48 +53,9 @@ message PaginationAppResponse {
   int32 limit = 4;
 }
 
-message GetPublicAppsResponse {
-  bool success = 1;
-  string message = 2;
-  optional PaginationAppResponse responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message GetAppsResponse {
-  bool success = 1;
-  string message = 2;
-  optional PaginationAppResponse responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message GetAppResponse {
-  bool success = 1;
-  string message = 2;
-  optional App responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message CreateDefaultAppResponse {
-  bool success = 1;
-  string message = 2;
-  optional App responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message UpdateAppResponse {
-  bool success = 1;
-  string message = 2;
-  optional App responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message DeleteAppResponse {
-  bool success = 1;
-  string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
-  int32 statusCode = 4;
-}
-
+/* 
+ * 1.Get public apps messages
+ */
 message GetPublicAppsQuery {
   optional int32 page = 1;
   optional int32 limit = 2;
@@ -91,6 +66,16 @@ message GetPublicAppsRequest {
   GetPublicAppsQuery query = 1;
 }
 
+message GetPublicAppsResponse {
+  bool success = 1;
+  string message = 2;
+  optional PaginationAppResponse responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 2.Get apps messages
+ */
 message GetAppsQuery {
   optional int32 page = 1;
   optional int32 limit = 2;
@@ -103,23 +88,62 @@ message GetAppsRequest {
   string userId = 2;
 }
 
+message GetAppsResponse {
+  bool success = 1;
+  string message = 2;
+  optional PaginationAppResponse responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 3.Get app messages
+ */
 message GetAppRequest {
   string id = 1;
 }
 
+message GetAppResponse {
+  bool success = 1;
+  string message = 2;
+  optional App responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 4.Create default app messages
+ */
 message CreateDefaultAppRequest {
   string userId = 1;
 }
 
-message AppTab {
-  string key = 1;
-  string title = 2;
-  string value = 3;
+message CreateDefaultAppResponse {
+  bool success = 1;
+  string message = 2;
+  optional App responseObject = 3;
+  int32 statusCode = 4;
 }
 
-message Link {
-  string key = 1;
-  string link = 2;
+/* 
+ * 5.Update app messages
+ */
+message TabsInput {
+  repeated AppTab values = 1;
+}
+
+message TagIdsInput {
+  repeated string values = 1;
+}
+
+message ExistingSubImageKeysInput {
+  repeated string values = 1;
+}
+
+message SubImagesInput {
+  repeated Link values = 1;
+}
+
+message StateInput {
+  repeated int32 values = 1;
 }
 
 message UpdateAppBody {
@@ -127,13 +151,13 @@ message UpdateAppBody {
   optional string description = 2;
   optional string access = 3;
   optional string status = 4;
-  repeated AppTab tabs = 5;
-  repeated string tagIds = 6;
+  optional TabsInput tabs = 5;
+  optional TagIdsInput tagIds = 6;
   optional bool isRemoveAvatar = 7;
-  repeated string existingSubImageKeys = 8;
+  optional ExistingSubImageKeysInput existingSubImageKeys = 8;
   optional Link avatar = 9;
-  repeated Link subImages = 10;
-  repeated int32 state = 11;
+  optional SubImagesInput subImages = 10;
+  optional StateInput state = 11;
 }
 
 message UpdateAppRequest {
@@ -141,7 +165,24 @@ message UpdateAppRequest {
   UpdateAppBody body = 2;
 }
 
+message UpdateAppResponse {
+  bool success = 1;
+  string message = 2;
+  optional App responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 6.Delete app messages
+ */
 message DeleteAppRequest {
   string id = 1;
   string userId = 2;
+}
+
+message DeleteAppResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
 }

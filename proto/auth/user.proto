@@ -11,6 +11,9 @@ service UserService {
   rpc UpdateUserProfile(UpdateUserProfileRequest) returns (UpdateUserProfileResponse);
 }
 
+/* 
+ * Common messages
+ */
 message User {
   string id = 1;
   string username = 2;
@@ -20,6 +23,17 @@ message User {
   optional string lastLogin = 6;
 }
 
+message Link {
+  string key = 1;
+  string link = 2;
+}
+
+/* 
+ * 1.Get users messages
+ */
+message GetUsersRequest {
+}
+
 message GetUsersResponse {
   bool success = 1;
   string message = 2;
@@ -27,8 +41,16 @@ message GetUsersResponse {
   int32 statusCode = 4;
 }
 
+/* 
+ * 2.Check user exists messages
+ */
 message CheckUserExistsData {
   bool exists = 1;
+}
+
+message CheckUserExistsRequest {
+  optional string email = 1;
+  optional string username = 2;
 }
 
 message CheckUserExistsResponse {
@@ -38,6 +60,13 @@ message CheckUserExistsResponse {
   int32 statusCode = 4;
 }
 
+/* 
+ * 3.Get user profile messages
+ */
+message GetUserProfileRequest {
+  string userId = 1;
+}
+
 message GetUserProfileResponse {
   bool success = 1;
   string message = 2;
@@ -45,30 +74,9 @@ message GetUserProfileResponse {
   int32 statusCode = 4;
 }
 
-message UpdateUserProfileResponse {
-  bool success = 1;
-  string message = 2;
-  optional User responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message GetUsersRequest {
-}
-
-message CheckUserExistsRequest {
-  optional string email = 1;
-  optional string username = 2;
-}
-
-message GetUserProfileRequest {
-  string userId = 1;
-}
-
-message Link {
-  string key = 1;
-  string link = 2;
-}
-
+/* 
+ * 4.Update user profile messages
+ */
 message UpdateUserBody {
   optional string password = 1;
   optional string passwordConfirm = 2;
@@ -80,4 +88,11 @@ message UpdateUserBody {
 message UpdateUserProfileRequest {
   string userId = 1;
   UpdateUserBody body = 2;
+}
+
+message UpdateUserProfileResponse {
+  bool success = 1;
+  string message = 2;
+  optional User responseObject = 3;
+  int32 statusCode = 4;
 }

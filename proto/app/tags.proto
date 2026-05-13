@@ -11,34 +11,9 @@ service TagsService {
   rpc DeleteTag(DeleteTagRequest) returns (DeleteTagResponse);
 }
 
-message FindAllTagsResponse {
-  bool success = 1;
-  string message = 2;
-  optional PaginationTagResponse responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message CreateTagResponse {
-  bool success = 1;
-  string message = 2;
-  optional Tag responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message UpdateTagResponse {
-  bool success = 1;
-  string message = 2;
-  optional Tag responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message DeleteTagResponse {
-  bool success = 1;
-  string message = 2;
-  optional Tag responseObject = 3;
-  int32 statusCode = 4;
-}
-
+/* 
+ * Common messages
+ */
 message Tag {
   string id = 1;
   string name = 2;
@@ -55,6 +30,9 @@ message PaginationTagResponse {
   int32 limit = 4;
 }
 
+/* 
+ * 1.Find all tags messages
+ */
 message GetTagsQuery {
   optional int32 page = 1;
   optional int32 limit = 2;
@@ -65,6 +43,16 @@ message FindAllTagsRequest {
   GetTagsQuery query = 1;
 }
 
+message FindAllTagsResponse {
+  bool success = 1;
+  string message = 2;
+  optional PaginationTagResponse responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 2.Create tag messages
+ */
 message CreateTagBody {
   string name = 1;
   string color = 2;
@@ -74,6 +62,16 @@ message CreateTagRequest {
   CreateTagBody body = 1;
 }
 
+message CreateTagResponse {
+  bool success = 1;
+  string message = 2;
+  optional Tag responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 3.Update tag messages
+ */
 message UpdateTagBody {
   optional string name = 1;
   optional string color = 2;
@@ -84,6 +82,23 @@ message UpdateTagRequest {
   UpdateTagBody body = 2;
 }
 
+message UpdateTagResponse {
+  bool success = 1;
+  string message = 2;
+  optional Tag responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 4.Delete tag messages
+ */
 message DeleteTagRequest {
   string id = 1;
+}
+
+message DeleteTagResponse {
+  bool success = 1;
+  string message = 2;
+  optional Tag responseObject = 3;
+  int32 statusCode = 4;
 }

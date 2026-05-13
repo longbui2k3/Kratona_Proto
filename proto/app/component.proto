@@ -19,83 +19,9 @@ service ComponentService {
   rpc ToggleComponentProps(ToggleComponentPropsRequest) returns (ToggleComponentPropsResponse);
 }
 
-message FindComponentsResponse {
-  bool success = 1;
-  string message = 2;
-  optional PaginationComponentResponse responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message FindPublicComponentsResponse {
-  bool success = 1;
-  string message = 2;
-  optional PaginationComponentResponse responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message CreateComponentResponse {
-  bool success = 1;
-  string message = 2;
-  optional Component responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message UpdateComponentResponse {
-  bool success = 1;
-  string message = 2;
-  optional Component responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message CreateComponentPropsResponse {
-  bool success = 1;
-  string message = 2;
-  optional ComponentProps responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message UpdateComponentPropsResponse {
-  bool success = 1;
-  string message = 2;
-  optional ComponentProps responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message DeleteComponentPropsResponse {
-  bool success = 1;
-  string message = 2;
-  optional google.protobuf.Struct responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message FindComponentPropsResponse {
-  bool success = 1;
-  string message = 2;
-  repeated ComponentProps responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message FindSelectedComponentPropsResponse {
-  bool success = 1;
-  string message = 2;
-  map<string, ComponentProps> responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message FindCommonComponentPropsResponse {
-  bool success = 1;
-  string message = 2;
-  optional ComponentProps responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message ToggleComponentPropsResponse {
-  bool success = 1;
-  string message = 2;
-  optional ComponentProps responseObject = 3;
-  int32 statusCode = 4;
-}
-
+/* 
+ * Common messages
+ */
 message Component {
   string id = 1;
   string key = 2;
@@ -133,6 +59,9 @@ message Link {
   string link = 2;
 }
 
+/* 
+ * 1.Find components messages
+ */
 message FindComponentsQuery {
   optional string parentId = 1;
   optional string search = 2;
@@ -144,6 +73,27 @@ message FindComponentsRequest {
   FindComponentsQuery query = 1;
 }
 
+message FindComponentsResponse {
+  bool success = 1;
+  string message = 2;
+  optional PaginationComponentResponse responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 2.Find public components messages
+ */
+// Uses FindComponentsRequest
+message FindPublicComponentsResponse {
+  bool success = 1;
+  string message = 2;
+  optional PaginationComponentResponse responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 3.Create component messages
+ */
 message CreateComponentBody {
   string key = 1;
   string displayName = 2;
@@ -157,6 +107,16 @@ message CreateComponentRequest {
   CreateComponentBody body = 1;
 }
 
+message CreateComponentResponse {
+  bool success = 1;
+  string message = 2;
+  optional Component responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 4.Update component messages
+ */
 message UpdateComponentBody {
   optional string key = 1;
   optional string displayName = 2;
@@ -164,7 +124,7 @@ message UpdateComponentBody {
   optional string parentId = 4;
   optional bool haveChildren = 5;
   optional bool isRemoveImage = 6;
-  google.protobuf.Struct model = 7;
+  optional google.protobuf.Struct model = 7;
   optional bool isPublic = 8;
   optional Link image = 9;
 }
@@ -174,6 +134,16 @@ message UpdateComponentRequest {
   UpdateComponentBody body = 2;
 }
 
+message UpdateComponentResponse {
+  bool success = 1;
+  string message = 2;
+  optional Component responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 5.Create component props messages
+ */
 message CreateComponentPropsBody {
   string componentId = 1;
   string props = 2;
@@ -185,6 +155,16 @@ message CreateComponentPropsRequest {
   string userId = 2;
 }
 
+message CreateComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional ComponentProps responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 6.Update component props messages
+ */
 message UpdateComponentPropsBody {
   optional string componentId = 1;
   optional string props = 2;
@@ -197,11 +177,31 @@ message UpdateComponentPropsRequest {
   google.protobuf.Struct user = 3;
 }
 
+message UpdateComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional ComponentProps responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 7.Delete component props messages
+ */
 message DeleteComponentPropsRequest {
   repeated string ids = 1;
   string userId = 2;
 }
 
+message DeleteComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 8.Find component props messages
+ */
 message FindComponentPropsQuery {
   string componentId = 1;
   optional string search = 2;
@@ -212,15 +212,52 @@ message FindComponentPropsRequest {
   string userId = 2;
 }
 
+message FindComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  repeated ComponentProps responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 9.Find selected component props messages
+ */
 message FindSelectedComponentPropsRequest {
   string userId = 1;
 }
 
+message FindSelectedComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  map<string, ComponentProps> responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 10.Find common component props messages
+ */
 message FindCommonComponentPropsRequest {
   string componentId = 1;
 }
 
+message FindCommonComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional ComponentProps responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 11.Toggle component props messages
+ */
 message ToggleComponentPropsRequest {
   string id = 1;
   string userId = 2;
+}
+
+message ToggleComponentPropsResponse {
+  bool success = 1;
+  string message = 2;
+  optional ComponentProps responseObject = 3;
+  int32 statusCode = 4;
 }

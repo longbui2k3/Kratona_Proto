@@ -10,6 +10,9 @@ service OrganizationService {
   rpc VerifyInvitation(VerifyInvitationRequest) returns (VerifyInvitationResponse);
 }
 
+/* 
+ * Common messages
+ */
 message Organization {
   string id = 1;
   string name = 2;
@@ -28,27 +31,9 @@ message OrganizationInvitation {
   string expiredAt = 6;
 }
 
-message CreateInvitationResponse {
-  bool success = 1;
-  string message = 2;
-  repeated OrganizationInvitation responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message CreateOrganizationResponse {
-  bool success = 1;
-  string message = 2;
-  optional Organization responseObject = 3;
-  int32 statusCode = 4;
-}
-
-message VerifyInvitationResponse {
-  bool success = 1;
-  string message = 2;
-  optional OrganizationInvitation responseObject = 3;
-  int32 statusCode = 4;
-}
-
+/* 
+ * 1.Create invitation messages
+ */
 message CreateInvitationBody {
   repeated string emails = 1;
   string organizationId = 2;
@@ -59,6 +44,16 @@ message CreateInvitationRequest {
   google.protobuf.Struct user = 2;
 }
 
+message CreateInvitationResponse {
+  bool success = 1;
+  string message = 2;
+  repeated OrganizationInvitation responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 2.Create organization messages
+ */
 message CreateOrganizationBody {
   string name = 1;
 }
@@ -68,6 +63,16 @@ message CreateOrganizationRequest {
   string userId = 2;
 }
 
+message CreateOrganizationResponse {
+  bool success = 1;
+  string message = 2;
+  optional Organization responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 3.Verify invitation messages
+ */
 message VerifyInvitationBody {
   string token = 1;
 }
@@ -75,4 +80,11 @@ message VerifyInvitationBody {
 message VerifyInvitationRequest {
   VerifyInvitationBody body = 1;
   google.protobuf.Struct user = 2;
+}
+
+message VerifyInvitationResponse {
+  bool success = 1;
+  string message = 2;
+  optional OrganizationInvitation responseObject = 3;
+  int32 statusCode = 4;
 }
