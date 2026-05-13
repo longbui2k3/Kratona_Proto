@@ -44,6 +44,9 @@ message FindMediaResponse {
 message Link {
   string key = 1;
   string link = 2;
+  string mimetype = 3;
+  string name = 4;
+  int32 size = 5;
 }
 
 message CreateMediaRequest {
