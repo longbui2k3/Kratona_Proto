@@ -5,14 +5,74 @@ package media;
 import "google/protobuf/struct.proto";
 
 service MediaService {
-  rpc DeleteFiles (DeleteFilesRequest) returns (DeleteFilesResponse);
+  rpc FindMedia (FindMediaRequest) returns (FindMediaResponse);
+  rpc CreateMedia (CreateMediaRequest) returns (CreateMediaResponse);
+  rpc DeleteMedia (DeleteMediaRequest) returns (DeleteMediaResponse);
 }
 
-message DeleteFilesRequest {
-  repeated string keys = 1;
+message Media {
+  string id = 1;
+  string key = 2;
+  string link = 3;
+  string mimetype = 4;
+  string name = 5;
+  int32 size = 6;
+  string userId = 7;
+  string createdAt = 8;
+  string updatedAt = 9;
 }
 
-message DeleteFilesResponse {
+message GetMediaDto {
+  optional int32 page = 1;
+  optional int32 limit = 2;
+  optional string search = 3;
+  optional string type = 4;
+}
+
+message FindMediaRequest {
+  GetMediaDto query = 1;
+  string userId = 2;
+}
+
+message FindMediaResponse {
+  bool success = 1;
+  string message = 2;
+  repeated Media responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message File {
+  bytes buffer = 1;
+  string originalname = 2;
+  string mimetype = 3;
+  int32 size = 4;
+  string fieldname = 5;
+  string encoding = 6;
+}
+
+message CreateMediaRequest {
+  repeated File files = 1;
+  string userId = 2;
+}
+
+message CreateMediaResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message DeleteMediaBody {
+  optional bool all = 1;
+  repeated string ids = 2;
+}
+
+message DeleteMediaRequest {
+  DeleteMediaBody body = 1;
+  string userId = 2;
+}
+
+message DeleteMediaResponse {
   bool success = 1;
   string message = 2;
   optional google.protobuf.Struct responseObject = 3;

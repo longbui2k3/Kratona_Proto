@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package media;
+
+import "google/protobuf/struct.proto";
+
+service S3ClientService {
+  rpc DeleteFiles (DeleteFilesRequest) returns (DeleteFilesResponse);
+}
+
+message DeleteFilesRequest {
+  repeated string keys = 1;
+}
+
+message DeleteFilesResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
