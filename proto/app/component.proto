@@ -78,7 +78,7 @@ message FindComponentPropsResponse {
 message FindSelectedComponentPropsResponse {
   bool success = 1;
   string message = 2;
-  optional ComponentProps responseObject = 3;
+  optional map<string, ComponentProps> responseObject = 3;
   int32 statusCode = 4;
 }
 
