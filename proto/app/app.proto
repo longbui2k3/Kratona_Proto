@@ -21,7 +21,6 @@ message App {
   string access = 5;
   string status = 6;
   repeated AppTab tabs = 7;
-  repeated string tagIds = 8;
   optional Link avatar = 9;
   repeated Link subImages = 10;
   repeated int32 state = 11;
