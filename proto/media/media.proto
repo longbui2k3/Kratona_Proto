@@ -49,8 +49,12 @@ message Link {
   int32 size = 5;
 }
 
-message CreateMediaRequest {
+message CreateMediaBody {
   repeated Link links = 1;
+}
+
+message CreateMediaRequest {
+  CreateMediaBody body = 1;
   string userId = 2;
 }
 
