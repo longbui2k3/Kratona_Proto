@@ -20,8 +20,8 @@ message Organization {
   string name = 2;
   string ownerId = 3;
   repeated string memberIds = 4;
-  User owner = 5;
-  repeated User members = 6;
+  user.User owner = 5;
+  repeated user.User members = 6;
   string createdAt = 7;
   string updatedAt = 8;
 }
