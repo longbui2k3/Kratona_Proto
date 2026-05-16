@@ -5,6 +5,7 @@ package organization;
 import "google/protobuf/struct.proto";
 
 service OrganizationService {
+  rpc FindOrganizations(FindOrganizationsRequest) returns (FindOrganizationsResponse);
   rpc CreateInvitation(CreateInvitationRequest) returns (CreateInvitationResponse);
   rpc CreateOrganization(CreateOrganizationRequest) returns (CreateOrganizationResponse);
   rpc VerifyInvitation(VerifyInvitationRequest) returns (VerifyInvitationResponse);
@@ -86,5 +87,19 @@ message VerifyInvitationResponse {
   bool success = 1;
   string message = 2;
   optional OrganizationInvitation responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 4.Find organizations messages
+ */
+message FindOrganizationsRequest {
+  string userId = 1;
+}
+
+message FindOrganizationsResponse {
+  bool success = 1;
+  string message = 2;
+  optional Organization responseObject = 3;
   int32 statusCode = 4;
 }
