@@ -9,6 +9,7 @@ service AuthService {
   rpc SignUp(SignUpRequest) returns (SignUpResponse);
   rpc LogIn(LogInRequest) returns (LogInResponse);
   rpc LogInWithGoogle(LogInWithGoogleRequest) returns (LogInWithGoogleResponse);
+  rpc LogInWithGithub(LogInWithGithubRequest) returns (LogInWithGithubResponse);
   rpc LogOut(LogOutRequest) returns (LogOutResponse);
   rpc Verify(VerifyRequest) returns (VerifyResponse);
 }
