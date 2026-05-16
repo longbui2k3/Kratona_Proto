@@ -100,6 +100,6 @@ message FindOrganizationsRequest {
 message FindOrganizationsResponse {
   bool success = 1;
   string message = 2;
-  optional Organization responseObject = 3;
+  repeated Organization responseObject = 3;
   int32 statusCode = 4;
 }
