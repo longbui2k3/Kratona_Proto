@@ -73,7 +73,21 @@ message LogInWithGoogleResponse {
 }
 
 /* 
- * 4.LogOut messages
+ * 4.LogInWithGithub messages
+ */
+message LogInWithGithubRequest {
+  string code = 1;
+}
+
+message LogInWithGithubResponse {
+  bool success = 1;
+  string message = 2;
+  optional AuthData responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 5.LogOut messages
  */
 message LogOutRequest {
   string keyTokenId = 1;
@@ -87,7 +101,7 @@ message LogOutResponse {
 }
 
 /* 
- * 5.Verify messages
+ * 6.Verify messages
  */
 message VerifyRequest {
   string clientId = 1;
