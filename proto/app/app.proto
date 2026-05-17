@@ -33,6 +33,7 @@ message App {
   optional string updatedAt = 13;
   optional user.User user = 14;
   optional organization.Organization organization = 15;
+  string organizationId = 16;
 }
 
 message AppTab {
