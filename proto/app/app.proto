@@ -112,8 +112,13 @@ message GetAppResponse {
 /* 
  * 4.Create default app messages
  */
+message CreateDefaultAppBody {
+  string organizationId = 1;
+}
+
 message CreateDefaultAppRequest {
   string userId = 1;
+  CreateDefaultAppBody body = 2;
 }
 
 message CreateDefaultAppResponse {
