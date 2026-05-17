@@ -21,11 +21,10 @@ message Organization {
   string id = 1;
   string name = 2;
   string ownerId = 3;
-  repeated string memberIds = 4;
-  user.User owner = 5;
-  repeated user.User members = 6;
-  string createdAt = 7;
-  string updatedAt = 8;
+  user.User owner = 4;
+  repeated user.User members = 5;
+  string createdAt = 6;
+  string updatedAt = 7;
 }
 
 message OrganizationInvitation {

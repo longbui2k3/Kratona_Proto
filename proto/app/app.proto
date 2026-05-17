@@ -26,14 +26,14 @@ message App {
   string access = 5;
   string status = 6;
   repeated AppTab tabs = 7;
-  optional Link avatar = 9;
-  repeated Link subImages = 10;
-  repeated int32 state = 11;
-  optional string createdAt = 12;
-  optional string updatedAt = 13;
-  optional user.User user = 14;
-  optional organization.Organization organization = 15;
-  string organizationId = 16;
+  optional Link avatar = 8;
+  repeated Link subImages = 9;
+  repeated int32 state = 10;
+  optional string createdAt = 11;
+  optional string updatedAt = 12;
+  optional user.User user = 13;
+  optional organization.Organization organization = 14;
+  string organizationId = 15;
 }
 
 message AppTab {
