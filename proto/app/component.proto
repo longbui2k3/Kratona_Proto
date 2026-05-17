@@ -99,7 +99,7 @@ message CreateComponentBody {
   string displayName = 2;
   string type = 3;
   optional string parentId = 4;
-  optional bool haveChildren = 5;
+  optional string haveChildren = 5; //boolean
   optional Link image = 6;
 }
 
@@ -122,10 +122,10 @@ message UpdateComponentBody {
   optional string displayName = 2;
   optional string type = 3;
   optional string parentId = 4;
-  optional bool haveChildren = 5;
-  optional bool isRemoveImage = 6;
+  optional string haveChildren = 5; //boolean
+  optional string isRemoveImage = 6; //boolean
   optional google.protobuf.Struct model = 7;
-  optional bool isPublic = 8;
+  optional string isPublic = 8; //boolean
   optional Link image = 9;
 }
 

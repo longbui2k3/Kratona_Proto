@@ -153,7 +153,7 @@ message UpdateAppBody {
   optional string status = 4;
   optional TabsInput tabs = 5;
   optional TagIdsInput tagIds = 6;
-  optional bool isRemoveAvatar = 7;
+  optional string isRemoveAvatar = 7; // boolean
   optional ExistingSubImageKeysInput existingSubImageKeys = 8;
   optional Link avatar = 9;
   optional SubImagesInput subImages = 10;

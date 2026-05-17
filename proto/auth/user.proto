@@ -80,7 +80,7 @@ message GetUserProfileResponse {
 message UpdateUserBody {
   optional string password = 1;
   optional string passwordConfirm = 2;
-  optional bool isRemoveAvatar = 3;
+  optional string isRemoveAvatar = 3; // boolean
   optional Link avatar = 4;
   optional string username = 5;
 }
