@@ -7,6 +7,7 @@ import "google/protobuf/struct.proto";
 service OrganizationService {
   rpc UpdateOrganization(UpdateOrganizationRequest) returns (UpdateOrganizationResponse);
   rpc CreateOrganization(CreateOrganizationRequest) returns (CreateOrganizationResponse);
+  rpc DeleteOrganization(DeleteOrganizationRequest) returns (DeleteOrganizationResponse);
 }
 
 /* 
@@ -56,4 +57,17 @@ message CreateOrganizationResponse {
   string message = 2;
   optional Organization responseObject = 3;
   int32 statusCode = 4;
+}
+
+/* 
+ * 3.Delete organization messages
+ */
+message DeleteOrganizationRequest {
+  string organizationId = 1;
+}
+
+message DeleteOrganizationResponse {
+  bool success = 1;
+  string message = 2;
+  int32 statusCode = 3;
 }
