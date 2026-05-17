@@ -10,6 +10,8 @@ service OrganizationService {
   rpc CreateInvitation(CreateInvitationRequest) returns (CreateInvitationResponse);
   rpc CreateOrganization(CreateOrganizationRequest) returns (CreateOrganizationResponse);
   rpc VerifyInvitation(VerifyInvitationRequest) returns (VerifyInvitationResponse);
+  rpc UpdateOrganization(UpdateOrganizationRequest) returns (UpdateOrganizationResponse);
+  rpc DeleteOrganization(DeleteOrganizationRequest) returns (DeleteOrganizationResponse);
 }
 
 /* 
@@ -104,5 +106,39 @@ message FindOrganizationsResponse {
   bool success = 1;
   string message = 2;
   repeated Organization responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 5.Update organization messages
+ */
+message UpdateOrganizationBody {
+  string name = 1;
+}
+
+message UpdateOrganizationRequest {
+  string id = 1;
+  UpdateOrganizationBody body = 2;
+  string userId = 3;
+}
+
+message UpdateOrganizationResponse {
+  bool success = 1;
+  string message = 2;
+  optional Organization responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 6.Delete organization messages
+ */
+message DeleteOrganizationRequest {
+  string id = 1;
+  string userId = 2;
+}
+
+message DeleteOrganizationResponse {
+  bool success = 1;
+  string message = 2;
   int32 statusCode = 4;
 }
