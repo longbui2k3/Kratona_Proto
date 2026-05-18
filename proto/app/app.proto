@@ -101,6 +101,7 @@ message GetAppsResponse {
  */
 message GetAppRequest {
   string id = 1;
+  string userId = 2;
 }
 
 message GetAppResponse {
