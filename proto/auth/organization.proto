@@ -41,7 +41,7 @@ message OrganizationInvitation {
  */
 message CreateInvitationBody {
   repeated string emails = 1;
-  string organizationId = 2;
+  optional string organizationId = 2;
 }
 
 message CreateInvitationRequest {
@@ -60,7 +60,7 @@ message CreateInvitationResponse {
  * 2.Create organization messages
  */
 message CreateOrganizationBody {
-  string name = 1;
+  optional string name = 1;
 }
 
 message CreateOrganizationRequest {
@@ -79,7 +79,7 @@ message CreateOrganizationResponse {
  * 3.Verify invitation messages
  */
 message VerifyInvitationBody {
-  string token = 1;
+  optional string token = 1;
 }
 
 message VerifyInvitationRequest {
@@ -112,7 +112,7 @@ message FindOrganizationsResponse {
  * 5.Update organization messages
  */
 message UpdateOrganizationBody {
-  string name = 1;
+  optional string name = 1;
 }
 
 message UpdateOrganizationRequest {

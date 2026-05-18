@@ -52,8 +52,8 @@ message UpdateUserResponse {
  * 2.Create user messages
  */
 message CreateUserBody {
-  string userId = 1;
-  string username = 2;
+  optional string userId = 1;
+  optional string username = 2;
   optional Link avatar = 3;
   optional string role = 4;
 }

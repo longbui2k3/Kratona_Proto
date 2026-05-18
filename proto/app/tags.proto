@@ -54,8 +54,8 @@ message FindAllTagsResponse {
  * 2.Create tag messages
  */
 message CreateTagBody {
-  string name = 1;
-  string color = 2;
+  optional string name = 1;
+  optional string color = 2;
 }
 
 message CreateTagRequest {

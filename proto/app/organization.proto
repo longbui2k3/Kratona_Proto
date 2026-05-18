@@ -52,9 +52,9 @@ message UpdateOrganizationResponse {
  * 2.Create organization messages
  */
 message CreateOrganizationBody {
-  string organizationId = 1;
-  string name = 2;
-  string ownerId = 3;
+  optional string organizationId = 1;
+  optional string name = 2;
+  optional string ownerId = 3;
 }
 
 message CreateOrganizationRequest {
