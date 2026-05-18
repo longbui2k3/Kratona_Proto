@@ -17,15 +17,23 @@ message Organization {
   string id = 1;
   string organizationId = 2;
   string name = 3;
-  optional string createdAt = 4;
-  optional string updatedAt = 5;
+  string ownerId = 4;
+  repeated string memberIds = 5;
+  optional string createdAt = 6;
+  optional string updatedAt = 7;
 }
 
 /* 
  * 1.Update organization messages
  */
+message MemberIdsInput {
+  repeated string values = 1;
+}
+
 message UpdateOrganizationBody {
   optional string name = 1;
+  optional string ownerId = 2;
+  optional MemberIdsInput memberIds = 3;
 }
 
 message UpdateOrganizationRequest {
@@ -46,6 +54,7 @@ message UpdateOrganizationResponse {
 message CreateOrganizationBody {
   string organizationId = 1;
   string name = 2;
+  string ownerId = 3;
 }
 
 message CreateOrganizationRequest {
