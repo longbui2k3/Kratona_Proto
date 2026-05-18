@@ -170,6 +170,7 @@ message UpdateAppBody {
 message UpdateAppRequest {
   string id = 1;
   UpdateAppBody body = 2;
+  string userId = 3;
 }
 
 message UpdateAppResponse {
