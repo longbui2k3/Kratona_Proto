@@ -12,6 +12,7 @@ service AuthService {
   rpc LogInWithGithub(LogInWithGithubRequest) returns (LogInWithGithubResponse);
   rpc LogOut(LogOutRequest) returns (LogOutResponse);
   rpc Verify(VerifyRequest) returns (VerifyResponse);
+  rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
 }
 
 /* 
@@ -91,7 +92,7 @@ message LogInWithGithubResponse {
  * 5.LogOut messages
  */
 message LogOutRequest {
-  string keyTokenId = 1;
+  string refreshToken = 1;
 }
 
 message LogOutResponse {
@@ -111,12 +112,25 @@ message VerifyRequest {
 
 message VerifyData {
   optional user.User user = 1;
-  string keyTokenId = 2;
 }
 
 message VerifyResponse {
   bool success = 1;
   string message = 2;
   optional VerifyData responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 7.RefreshToken messages
+ */
+message RefreshTokenRequest {
+  string refreshToken = 1;
+}
+
+message RefreshTokenResponse {
+  bool success = 1;
+  string message = 2;
+  optional AuthData responseObject = 3;
   int32 statusCode = 4;
 }
