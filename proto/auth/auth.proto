@@ -106,8 +106,7 @@ message LogOutResponse {
  * 6.Verify messages
  */
 message VerifyRequest {
-  string clientId = 1;
-  string token = 2;
+  string token = 1;
 }
 
 message VerifyData {
