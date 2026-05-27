@@ -3,6 +3,7 @@ syntax = "proto3";
 package organization;
 
 import "google/protobuf/struct.proto";
+import "user.proto";
 
 service OrganizationService {
   rpc UpdateOrganization(UpdateOrganizationRequest) returns (UpdateOrganizationResponse);
@@ -18,9 +19,10 @@ message Organization {
   string organizationId = 2;
   string name = 3;
   string ownerId = 4;
-  repeated string memberIds = 5;
-  optional string createdAt = 6;
-  optional string updatedAt = 7;
+  user.User owner = 5;
+  repeated user.User members = 6;
+  optional string createdAt = 7;
+  optional string updatedAt = 8;
 }
 
 /* 
