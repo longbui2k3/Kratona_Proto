@@ -7,6 +7,7 @@ import "user.proto";
 
 service OrganizationService {
   rpc FindOrganizations(FindOrganizationsRequest) returns (FindOrganizationsResponse);
+  rpc FindOrganizationById(FindOrganizationByIdRequest) returns (FindOrganizationByIdResponse);
   rpc CreateInvitation(CreateInvitationRequest) returns (CreateInvitationResponse);
   rpc CreateOrganization(CreateOrganizationRequest) returns (CreateOrganizationResponse);
   rpc VerifyInvitation(VerifyInvitationRequest) returns (VerifyInvitationResponse);
@@ -139,5 +140,19 @@ message DeleteOrganizationRequest {
 message DeleteOrganizationResponse {
   bool success = 1;
   string message = 2;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 7.Find organization by id messages
+ */
+message FindOrganizationByIdRequest {
+  string id = 1;
+}
+
+message FindOrganizationByIdResponse {
+  bool success = 1;
+  string message = 2;
+  optional Organization responseObject = 3;
   int32 statusCode = 4;
 }
