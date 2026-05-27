@@ -28,14 +28,9 @@ message Organization {
 /* 
  * 1.Update organization messages
  */
-message MemberIdsInput {
-  repeated string values = 1;
-}
 
 message UpdateOrganizationBody {
   optional string name = 1;
-  optional string ownerId = 2;
-  optional MemberIdsInput memberIds = 3;
 }
 
 message UpdateOrganizationRequest {
