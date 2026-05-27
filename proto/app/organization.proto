@@ -19,7 +19,7 @@ message Organization {
   string organizationId = 2;
   string name = 3;
   string ownerId = 4;
-  user.User owner = 5;
+  optional user.User owner = 5;
   repeated user.User members = 6;
   optional string createdAt = 7;
   optional string updatedAt = 8;
