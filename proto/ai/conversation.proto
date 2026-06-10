@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package conversation;
+
+import "google/protobuf/struct.proto";
+
+service ConversationService {
+  rpc CreateConversation (CreateConversationRequest) returns (CreateConversationResponse);
+  rpc GetConversations (GetConversationsRequest) returns (GetConversationsResponse);
+  rpc GetConversation (GetConversationRequest) returns (GetConversationResponse);
+  rpc UpdateConversation (UpdateConversationRequest) returns (UpdateConversationResponse);
+  rpc DeleteConversation (DeleteConversationRequest) returns (DeleteConversationResponse);
+}
+
+message Conversation {
+  string id = 1;
+  string title = 2;
+  string userId = 3;
+  string appId = 4;
+  string createdAt = 6;
+  string updatedAt = 7;
+}
+
+message CreateConversationBody {
+  string title = 1;
+  string appId = 3;
+}
+
+message CreateConversationRequest {
+  CreateConversationBody body = 1;
+  string userId = 2;
+}
+
+message CreateConversationResponse {
+  bool success = 1;
+  string message = 2;
+  optional Conversation responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message GetConversationsQuery {
+  optional string appId = 1;
+}
+
+message GetConversationsRequest {
+  GetConversationsQuery query = 1;
+  string userId = 2;
+}
+
+message GetConversationsResponse {
+  bool success = 1;
+  string message = 2;
+  repeated Conversation responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message GetConversationRequest {
+  string id = 1;
+  string userId = 2;
+}
+
+message GetConversationResponse {
+  bool success = 1;
+  string message = 2;
+  optional Conversation responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message UpdateConversationBody {
+  string title = 1;
+}
+
+message UpdateConversationRequest {
+  string id = 1;
+  UpdateConversationBody body = 2;
+  string userId = 3;
+}
+
+message UpdateConversationResponse {
+  bool success = 1;
+  string message = 2;
+  optional Conversation responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message DeleteConversationRequest {
+  string id = 1;
+  string userId = 2;
+}
+
+message DeleteConversationResponse {
+  bool success = 1;
+  string message = 2;
+  int32 statusCode = 4;
+}
