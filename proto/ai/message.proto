@@ -2,10 +2,9 @@ syntax = "proto3";
 
 package message;
 
-import "google/protobuf/struct.proto";
-
 service MessageService {
   rpc SendMessage (SendMessageRequest) returns (SendMessageResponse);
+  rpc GetMessages (GetMessagesRequest) returns (GetMessagesResponse);
 }
 
 message Message {
@@ -34,4 +33,25 @@ message SendMessageResponse {
   string message = 2;
   optional Message responseObject = 3;
   int32 statusCode = 4;
+}
+
+message GetMessagesQuery {
+  string conversationId = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+}
+
+message GetMessagesRequest {
+  GetMessagesQuery query = 1;
+  string userId = 2;
+}
+
+message GetMessagesResponse {
+  bool success = 1;
+  string message = 2;
+  repeated Message responseObject = 3;
+  int32 total = 4;
+  int32 page = 5;
+  int32 limit = 6;
+  int32 statusCode = 7;
 }
