@@ -158,7 +158,7 @@ message UpdateAppBody {
   optional Link avatar = 9;
   optional SubImagesInput subImages = 10;
   optional StateInput state = 11;
-  optional google.protobuf.Struct globalVariables = 12;
+  optional string globalVariables = 12;
 }
 
 message UpdateAppRequest {
