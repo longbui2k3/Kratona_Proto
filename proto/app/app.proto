@@ -34,6 +34,7 @@ message App {
   optional user.User user = 13;
   optional organization.Organization organization = 14;
   string organizationId = 15;
+  optional google.protobuf.Struct globalVariables = 16;
 }
 
 message AppTab {
@@ -157,6 +158,7 @@ message UpdateAppBody {
   optional Link avatar = 9;
   optional SubImagesInput subImages = 10;
   optional StateInput state = 11;
+  optional google.protobuf.Struct globalVariables = 12;
 }
 
 message UpdateAppRequest {
