@@ -125,7 +125,7 @@ message UpdateComponentBody {
   optional string parentId = 4;
   optional string haveChildren = 5; //boolean
   optional string isRemoveImage = 6; //boolean
-  optional google.protobuf.Struct model = 7;
+  optional string model = 7;
   optional string isPublic = 8; //boolean
   optional Link image = 9;
 }
