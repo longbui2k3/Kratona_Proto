@@ -28,7 +28,6 @@ message App {
   repeated AppTab tabs = 7;
   optional Link avatar = 8;
   repeated Link subImages = 9;
-  optional string state = 10;
   optional string createdAt = 11;
   optional string updatedAt = 12;
   optional user.User user = 13;
