@@ -13,6 +13,8 @@ service AuthService {
   rpc LogOut(LogOutRequest) returns (LogOutResponse);
   rpc Verify(VerifyRequest) returns (VerifyResponse);
   rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
+  rpc ForgotPassword(ForgotPasswordRequest) returns (ForgotPasswordResponse);
+  rpc ResetPassword(ResetPasswordRequest) returns (ResetPasswordResponse);
 }
 
 /* 
@@ -131,5 +133,35 @@ message RefreshTokenResponse {
   bool success = 1;
   string message = 2;
   optional AuthData responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 8.ForgotPassword messages
+ */
+message ForgotPasswordRequest {
+  optional string email = 1;
+}
+
+message ForgotPasswordResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 9.ResetPassword messages
+ */
+message ResetPasswordRequest {
+  optional string token = 1;
+  optional string password = 2;
+  optional string passwordConfirm = 3;
+}
+
+message ResetPasswordResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
   int32 statusCode = 4;
 }
