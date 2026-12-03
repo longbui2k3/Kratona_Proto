@@ -21,6 +21,7 @@ message User {
   optional Link avatar = 4;
   string role = 5;
   optional string lastLogin = 6;
+  bool emailVerified = 7;
 }
 
 message Link {
