@@ -34,6 +34,9 @@ message App {
   optional organization.Organization organization = 14;
   string organizationId = 15;
   optional google.protobuf.Struct globalVariables = 16;
+  optional Link thumbnail = 17;
+  optional string thumbnailPageKey = 18;
+  optional string thumbnailUpdatedAt = 19;
 }
 
 message AppTab {
@@ -158,6 +161,9 @@ message UpdateAppBody {
   optional SubImagesInput subImages = 10;
   optional StateInput state = 11;
   optional string globalVariables = 12;
+  optional Link thumbnail = 13;
+  optional string pageKey = 14;
+  optional string capturedAt = 15;
 }
 
 message UpdateAppRequest {
