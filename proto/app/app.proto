@@ -26,7 +26,8 @@ message App {
   string access = 5;
   string status = 6;
   repeated AppTab tabs = 7;
-  optional Link avatar = 8;
+  reserved 8;
+  reserved "avatar";
   repeated Link subImages = 9;
   optional string createdAt = 11;
   optional string updatedAt = 12;
@@ -37,6 +38,7 @@ message App {
   optional Link thumbnail = 17;
   optional string thumbnailPageKey = 18;
   optional string thumbnailUpdatedAt = 19;
+  optional string thumbnailSource = 20;
 }
 
 message AppTab {
@@ -155,15 +157,17 @@ message UpdateAppBody {
   optional string status = 4;
   optional TabsInput tabs = 5;
   optional string tagIds = 6;
-  optional string isRemoveAvatar = 7; // boolean
+  reserved 7, 9;
+  reserved "isRemoveAvatar", "avatar";
   optional string existingSubImageKeys = 8;
-  optional Link avatar = 9;
   optional SubImagesInput subImages = 10;
   optional StateInput state = 11;
   optional string globalVariables = 12;
   optional Link thumbnail = 13;
   optional string pageKey = 14;
   optional string capturedAt = 15;
+  optional string thumbnailSource = 16;
+  optional string isAutomaticThumbnail = 17; // boolean
 }
 
 message UpdateAppRequest {
