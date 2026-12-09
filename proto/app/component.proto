@@ -35,6 +35,7 @@ message Component {
   optional google.protobuf.Struct model = 10;
   optional bool isPublic = 11;
   repeated Component children = 12;
+  optional google.protobuf.Struct layout = 13;
 }
 
 message ComponentProps {
@@ -128,11 +129,13 @@ message UpdateComponentBody {
   optional string model = 7;
   optional string isPublic = 8; //boolean
   optional Link image = 9;
+  optional string layout = 10;
 }
 
 message UpdateComponentRequest {
   string id = 1;
   UpdateComponentBody body = 2;
+  optional google.protobuf.Struct user = 3;
 }
 
 message UpdateComponentResponse {
