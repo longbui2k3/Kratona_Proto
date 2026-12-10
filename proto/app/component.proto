@@ -136,9 +136,10 @@ message UpdateComponentBody {
 }
 
 message UpdateComponentRequest {
+  reserved 3;
+  reserved "user";
   string id = 1;
   UpdateComponentBody body = 2;
-  optional google.protobuf.Struct user = 3;
 }
 
 message UpdateComponentResponse {
