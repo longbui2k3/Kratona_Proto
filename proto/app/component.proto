@@ -5,6 +5,7 @@ package component;
 import "google/protobuf/struct.proto";
 
 service ComponentService {
+  rpc FindComponentById(FindComponentByIdRequest) returns (FindComponentByIdResponse);
   rpc FindComponents(FindComponentsRequest) returns (FindComponentsResponse);
   rpc FindPublicComponents(FindComponentsRequest) returns (FindPublicComponentsResponse);
   rpc CreateComponent(CreateComponentRequest) returns (CreateComponentResponse);
@@ -65,6 +66,8 @@ message Link {
  * 1.Find components messages
  */
 message FindComponentsQuery {
+  reserved 5;
+  reserved "id";
   optional string parentId = 1;
   optional string search = 2;
   optional int32 page = 3;
@@ -263,5 +266,19 @@ message ToggleComponentPropsResponse {
   bool success = 1;
   string message = 2;
   optional ComponentProps responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* 
+ * 12.Find component by id messages
+ */
+message FindComponentByIdRequest {
+  string id = 1;
+}
+
+message FindComponentByIdResponse {
+  bool success = 1;
+  string message = 2;
+  optional Component responseObject = 3;
   int32 statusCode = 4;
 }
