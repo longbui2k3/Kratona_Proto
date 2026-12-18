@@ -5,6 +5,11 @@ package component;
 import "google/protobuf/struct.proto";
 
 service ComponentService {
+  rpc FindComponentFolders(FindComponentFoldersRequest) returns (FindComponentFoldersResponse);
+  rpc FindComponentFolderById(FindComponentFolderByIdRequest) returns (FindComponentFolderByIdResponse);
+  rpc CreateComponentFolder(CreateComponentFolderRequest) returns (CreateComponentFolderResponse);
+  rpc UpdateComponentFolder(UpdateComponentFolderRequest) returns (UpdateComponentFolderResponse);
+  rpc DeleteComponentFolder(DeleteComponentFolderRequest) returns (DeleteComponentFolderResponse);
   rpc FindComponentById(FindComponentByIdRequest) returns (FindComponentByIdResponse);
   rpc FindComponents(FindComponentsRequest) returns (FindComponentsResponse);
   rpc FindPublicComponents(FindComponentsRequest) returns (FindPublicComponentsResponse);
@@ -37,6 +42,7 @@ message Component {
   optional bool isPublic = 11;
   repeated Component children = 12;
   optional google.protobuf.Struct layout = 13;
+  optional string folderId = 14;
 }
 
 message ComponentProps {
@@ -72,6 +78,7 @@ message FindComponentsQuery {
   optional string search = 2;
   optional int32 page = 3;
   optional int32 limit = 4;
+  optional string folderId = 6;
 }
 
 message FindComponentsRequest {
@@ -106,6 +113,7 @@ message CreateComponentBody {
   optional string parentId = 4;
   optional string haveChildren = 5; //boolean
   optional Link image = 6;
+  optional string folderId = 7;
 }
 
 message CreateComponentRequest {
@@ -133,6 +141,8 @@ message UpdateComponentBody {
   optional string isPublic = 8; //boolean
   optional Link image = 9;
   optional string layout = 10;
+  // Empty string removes the folder assignment.
+  optional string folderId = 11;
 }
 
 message UpdateComponentRequest {
@@ -279,5 +289,92 @@ message FindComponentByIdResponse {
   bool success = 1;
   string message = 2;
   optional Component responseObject = 3;
+  int32 statusCode = 4;
+}
+
+/* Admin component folders. Members can also be paginated using FindComponentsQuery.folderId. */
+message ComponentFolder {
+  string id = 1;
+  string name = 2;
+  int32 componentCount = 3;
+  string createdAt = 4;
+  string updatedAt = 5;
+  repeated Component components = 6;
+}
+
+message PaginationComponentFolderResponse {
+  repeated ComponentFolder data = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message FindComponentFoldersQuery {
+  optional string search = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+}
+
+message FindComponentFoldersRequest {
+  FindComponentFoldersQuery query = 1;
+}
+
+message FindComponentFolderByIdRequest {
+  string id = 1;
+}
+
+message CreateComponentFolderBody {
+  optional string name = 1;
+}
+
+message CreateComponentFolderRequest {
+  CreateComponentFolderBody body = 1;
+}
+
+message UpdateComponentFolderBody {
+  optional string name = 1;
+}
+
+message UpdateComponentFolderRequest {
+  string id = 1;
+  UpdateComponentFolderBody body = 2;
+}
+
+message DeleteComponentFolderRequest {
+  string id = 1;
+}
+
+message FindComponentFoldersResponse {
+  bool success = 1;
+  string message = 2;
+  optional PaginationComponentFolderResponse responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message FindComponentFolderByIdResponse {
+  bool success = 1;
+  string message = 2;
+  optional ComponentFolder responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message CreateComponentFolderResponse {
+  bool success = 1;
+  string message = 2;
+  optional ComponentFolder responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message UpdateComponentFolderResponse {
+  bool success = 1;
+  string message = 2;
+  optional ComponentFolder responseObject = 3;
+  int32 statusCode = 4;
+}
+
+message DeleteComponentFolderResponse {
+  bool success = 1;
+  string message = 2;
+  optional google.protobuf.Struct responseObject = 3;
   int32 statusCode = 4;
 }
