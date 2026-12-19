@@ -300,6 +300,7 @@ message ComponentFolder {
   string createdAt = 4;
   string updatedAt = 5;
   repeated Component components = 6;
+  optional Link image = 7;
 }
 
 message PaginationComponentFolderResponse {
@@ -325,6 +326,7 @@ message FindComponentFolderByIdRequest {
 
 message CreateComponentFolderBody {
   optional string name = 1;
+  optional Link image = 2;
 }
 
 message CreateComponentFolderRequest {
@@ -333,6 +335,8 @@ message CreateComponentFolderRequest {
 
 message UpdateComponentFolderBody {
   optional string name = 1;
+  optional Link image = 2;
+  optional string isRemoveImage = 3; //boolean
 }
 
 message UpdateComponentFolderRequest {
