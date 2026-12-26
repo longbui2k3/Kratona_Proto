@@ -54,6 +54,7 @@ message ComponentProps {
   optional string createdAt = 6;
   optional string updatedAt = 7;
   optional bool isSelected = 8;
+  optional Link image = 9;
 }
 
 message PaginationComponentResponse {
@@ -164,6 +165,7 @@ message CreateComponentPropsBody {
   optional string componentId = 1;
   optional string props = 2;
   optional string name = 3;
+  optional Link image = 4;
 }
 
 message CreateComponentPropsRequest {
@@ -185,6 +187,9 @@ message UpdateComponentPropsBody {
   optional string componentId = 1;
   optional string props = 2;
   optional string name = 3;
+  optional Link image = 4;
+  reserved 5;
+  optional bool imageOnly = 6;
 }
 
 message UpdateComponentPropsRequest {
