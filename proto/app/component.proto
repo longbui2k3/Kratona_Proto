@@ -21,7 +21,6 @@ service ComponentService {
   rpc DeleteComponentProps(DeleteComponentPropsRequest) returns (DeleteComponentPropsResponse);
   rpc FindComponentProps(FindComponentPropsRequest) returns (FindComponentPropsResponse);
   rpc FindSelectedComponentProps(FindSelectedComponentPropsRequest) returns (FindSelectedComponentPropsResponse);
-  rpc FindCommonComponentProps(FindCommonComponentPropsRequest) returns (FindCommonComponentPropsResponse);
   rpc ToggleComponentProps(ToggleComponentPropsRequest) returns (ToggleComponentPropsResponse);
 }
 
@@ -251,20 +250,6 @@ message FindSelectedComponentPropsResponse {
   bool success = 1;
   string message = 2;
   map<string, ComponentProps> responseObject = 3;
-  int32 statusCode = 4;
-}
-
-/* 
- * 10.Find common component props messages
- */
-message FindCommonComponentPropsRequest {
-  string componentId = 1;
-}
-
-message FindCommonComponentPropsResponse {
-  bool success = 1;
-  string message = 2;
-  optional ComponentProps responseObject = 3;
   int32 statusCode = 4;
 }
 
