@@ -28,11 +28,12 @@ service ComponentService {
  * Common messages
  */
 message Component {
+  reserved 5;
+  reserved "image";
   string id = 1;
   string key = 2;
   string displayName = 3;
   string type = 4;
-  optional Link image = 5;
   optional string parentId = 6;
   optional bool haveChildren = 7;
   optional string createdAt = 8;
@@ -45,6 +46,8 @@ message Component {
 }
 
 message ComponentProps {
+  reserved 9;
+  reserved "image";
   string id = 1;
   string componentId = 2;
   string userId = 3;
@@ -53,7 +56,6 @@ message ComponentProps {
   optional string createdAt = 6;
   optional string updatedAt = 7;
   optional bool isSelected = 8;
-  optional Link image = 9;
 }
 
 message PaginationComponentResponse {
@@ -107,12 +109,13 @@ message FindPublicComponentsResponse {
  * 3.Create component messages
  */
 message CreateComponentBody {
+  reserved 6;
+  reserved "image";
   optional string key = 1;
   optional string displayName = 2;
   optional string type = 3;
   optional string parentId = 4;
   optional string haveChildren = 5; //boolean
-  optional Link image = 6;
   optional string folderId = 7;
 }
 
@@ -131,15 +134,15 @@ message CreateComponentResponse {
  * 4.Update component messages
  */
 message UpdateComponentBody {
+  reserved 6, 9;
+  reserved "isRemoveImage", "image";
   optional string key = 1;
   optional string displayName = 2;
   optional string type = 3;
   optional string parentId = 4;
   optional string haveChildren = 5; //boolean
-  optional string isRemoveImage = 6; //boolean
   optional string model = 7;
   optional string isPublic = 8; //boolean
-  optional Link image = 9;
   optional string layout = 10;
   // Empty string removes the folder assignment.
   optional string folderId = 11;
@@ -161,10 +164,11 @@ message UpdateComponentResponse {
  * 5.Create component props messages
  */
 message CreateComponentPropsBody {
+  reserved 4;
+  reserved "image";
   optional string componentId = 1;
   optional string props = 2;
   optional string name = 3;
-  optional Link image = 4;
 }
 
 message CreateComponentPropsRequest {
@@ -183,12 +187,11 @@ message CreateComponentPropsResponse {
  * 6.Update component props messages
  */
 message UpdateComponentPropsBody {
+  reserved 4, 5, 6;
+  reserved "image", "imageOnly";
   optional string componentId = 1;
   optional string props = 2;
   optional string name = 3;
-  optional Link image = 4;
-  reserved 5;
-  optional bool imageOnly = 6;
 }
 
 message UpdateComponentPropsRequest {
